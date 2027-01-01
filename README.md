@@ -7,6 +7,8 @@ Play your own SRT or SMI subtitle file over an HDMI source without modifying the
 
 Android TV/프로젝터의 HDMI 입력 위에 별도 자막을 표시하는 앱입니다. 해외 블루레이나 외부 플레이어의 원본 영상은 그대로 두고, 아이폰 또는 컴퓨터의 로컬 웹 리모컨으로 자막만 조절할 수 있습니다.
 
+> **처음 설치하시는 분:** [Vidda C3 Ultra 초보자 설치 안내 (한국어)](INSTALL-C3U-KO.md) — QuickShortcutMaker, USB 설치, Mac/Windows ADB 및 오버레이 권한 설정.
+
 ## Features / 주요 기능
 
 - SRT/SMI subtitles (UTF-8, UTF-16 BOM and CP949 fallback).
