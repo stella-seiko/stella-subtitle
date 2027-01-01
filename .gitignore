@@ -1,0 +1,14 @@
+# Build results / private keys
+build/
+dist/
+release/
+*.apk
+*.idsig
+*.keystore
+*.jks
+*.p12
+password.txt
+.env
+signing/
+private-signing/
+.DS_Store
