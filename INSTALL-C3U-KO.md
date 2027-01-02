@@ -6,7 +6,7 @@
 
 - 컴퓨터(Mac 또는 Windows), USB 메모리, USB 마우스
 - 컴퓨터와 C3 Ultra를 연결할 같은 집 Wi-Fi 또는 유선 네트워크
-- STELLA SUBTITLE APK: [GitHub Releases v0.4](https://github.com/stella-seiko/stella-subtitle/releases/tag/v0.4)에서 Assets의 `StellaSubtitle-0.4.apk` 다운로드.
+- STELLA SUBTITLE APK: [GitHub Releases](https://github.com/stella-seiko/stella-subtitle/releases)에서 Assets의 `StellaSubtitle-0.5.apk` 다운로드.
 - QuickShortcutMaker 2.4.0: [APKMirror — 개발자 sika524](https://www.apkmirror.com/apk/sika524/quickshortcutmaker/quickshortcutmaker-2-4-0-release/quickshortcutmaker-2-4-0-android-apk-download/)에서 Download APK 선택. 공식 스토어가 아닌 보관 사이트이며 오래된 앱입니다. 개발자와 패키지(com.sika524.android.quickshortcut), 서명·파일 해시를 확인하고, 광고나 개조 버전은 받지 마세요. 기기가 설치를 차단하면 보안 보호를 우회하지 마세요.
 - ADB: [Google 공식 Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)에서 Mac 또는 Windows용 ZIP을 내려받으세요. Android Studio 전체를 설치할 필요는 없습니다.
 
@@ -19,7 +19,7 @@
 
 ## 3. QuickShortcutMaker로 개발자 옵션 열기
 
-테스트한 중국 내수용 C3 Ultra는 오버레이 권한 화면을 제공하지 않아 ADB로 최초 1회 권한 부여가 필요했습니다.
+테스트한 중국 내수용 C3 Ultra에는 Android 표준 권한 화면은 없지만 제조사 VIDAA 권한 관리 화면이 있습니다. v0.5의 표시 권한 복구 버튼에서 이 화면을 열고 왼쪽 STELLA SUBTITLE을 선택한 뒤 오른쪽 첫 스위치(其他应用的用户界面 / This app can appear on top of other apps)만 켜세요. 뒤로 돌아와 권한 상태를 재확인합니다. 이 화면이 없는 펌웨어에서만 아래 ADB 복구 단계를 사용하세요. 일부 C3U에서는 전원 복귀 후 권한이 초기화될 수 있으므로 앱의 실제 권한 상태를 확인하세요. 실제 테스트에서 전원 복귀 후 권한 해제가 재현됐지만, v0.5의 제조사 화면 연결을 통해 컴퓨터 없이 권한을 다시 허용한 것을 확인했습니다. 평소에는 앱에서 표시 권한 복구 버튼을 이용하세요.
 
 1. USB 마우스를 프로젝터에 연결합니다. 리모컨만으로는 설정 화면이 열리지 않을 수 있습니다.
 2. 설치한 QuickShortcutMaker를 실행하고 Activities 탭을 선택합니다.
@@ -53,7 +53,7 @@
 
 프로젝터에 `Allow USB debugging?` 창이 뜨면 자신이 연결한 컴퓨터인지 확인하고 Allow를 선택하세요. `devices` 목록에 자신의 IP:5555와 `device`가 표시되면 연결된 상태입니다. `unauthorized`라면 C3 Ultra 화면의 승인 창을 확인합니다. 연결 실패 시 IP, 같은 공유기 연결 여부, USB 디버깅 상태를 다시 확인하세요. 펌웨어에 따라 네트워크 ADB 방식이 다를 수 있습니다.
 
-## 5. STELLA SUBTITLE의 자막 표시 권한 부여
+## 5. STELLA SUBTITLE의 자막 표시 권한 부여 (ADB 대체 방법)
 
 이미 USB로 STELLA SUBTITLE을 설치했다면 다음 권한 부여 명령만 실행하면 됩니다.
 
@@ -73,7 +73,7 @@ Windows PowerShell:
 
 출력에 `SYSTEM_ALERT_WINDOW: allow`가 표시되면 오버레이 권한이 부여된 것입니다. 이 명령은 STELLA SUBTITLE 한 앱에만 권한을 주며 다른 앱이나 시스템 설정은 변경하지 않습니다.
 
-앱을 USB로 설치하지 못했는데 ADB가 연결된 상태라면 APK를 `platform-tools` 폴더에 복사하고, Mac은 `./adb -s 192.168.0.23:5555 install -r StellaSubtitle-0.4.apk`, Windows는 `.\adb.exe -s 192.168.0.23:5555 install -r StellaSubtitle-0.4.apk`를 실행한 뒤 위 권한 명령을 실행합니다. 앱은 일반 앱 목록에서 열 수 있습니다. 앱 목록에 보이지 않는 경우 연결된 동안 `adb shell am start -n org.stellasubtitle.overlay/.MainActivity`를 해당 운영체제의 ADB 명령 형식 및 기기 IP에 맞춰 실행할 수 있습니다.
+앱을 USB로 설치하지 못했는데 ADB가 연결된 상태라면 APK를 `platform-tools` 폴더에 복사하고, Mac은 `./adb -s 192.168.0.23:5555 install -r StellaSubtitle-0.5.apk`, Windows는 `.\adb.exe -s 192.168.0.23:5555 install -r StellaSubtitle-0.5.apk`를 실행한 뒤 위 권한 명령을 실행합니다. 앱은 일반 앱 목록에서 열 수 있습니다. 앱 목록에 보이지 않는 경우 연결된 동안 `adb shell am start -n org.stellasubtitle.overlay/.MainActivity`를 해당 운영체제의 ADB 명령 형식 및 기기 IP에 맞춰 실행할 수 있습니다.
 
 ## 6. 처음 사용하기
 
